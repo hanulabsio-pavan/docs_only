@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Micron Role: Extra Interview Questions</title>
+<style>
+:root{--blue:#0066cc;--green:#00b359;--coral:#ff6b35;--text:#1a1a1a;--line:#ddd;--gtint:#f0f9f4;--btint:#eaf3fc;--ctint:#fff3ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:16px;line-height:1.6;letter-spacing:.3px;color:var(--text);background:#fff}
+.wrap{max-width:940px;margin:0 auto;padding:24px 18px 80px}
+h1{font-size:28px;color:var(--blue);margin:0 0 6px;line-height:1.25}
+h2{font-size:20px;color:var(--blue);margin:1.6rem 0 .5rem}
+.meta{color:#555;font-size:14px}
+.callout{margin:1rem 0;padding:10px 14px;border-left:5px solid var(--blue);background:var(--btint);border-radius:4px;font-size:15px}
+.callout.o{border-left-color:var(--coral);background:var(--ctint)}
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:10px 0;margin:0 -18px;padding-left:18px;padding-right:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0}
+input[type=search]{font:inherit;font-size:14px;padding:6px 10px;border:1px solid #bbb;border-radius:6px;min-width:200px;flex:1;letter-spacing:0}
+.chip{background:#fff;border:1px solid var(--blue);color:var(--blue);border-radius:16px;padding:3px 11px;cursor:pointer;font-size:13px}
+.chip.on{background:var(--blue);color:#fff}
+.chip.o{border-color:var(--coral);color:var(--coral)}.chip.o.on{background:var(--coral);color:#fff}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:7px 14px;cursor:pointer;font-size:14px}
+.btn:hover{background:#004c99}.btn.o{background:var(--coral)}.btn.o:hover{background:#d9511f}.btn.g{background:var(--green)}.btn.g:hover{background:#008f47}
+.btn.s{padding:4px 10px;font-size:13px}
+.stat{font-size:13px;color:#444}
+.pbar{height:8px;background:#e3e3e3;border-radius:4px;overflow:hidden;flex:1;min-width:120px}
+.pfill{height:100%;background:var(--green);width:0;transition:width .4s}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;background:#fff;animation:fade .4s ease-in}
+.card.know{border-left:6px solid var(--green)}.card.rev{border-left:6px solid var(--coral)}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;font-size:11px;border-radius:10px;padding:1px 9px;margin-right:6px;font-weight:600;background:var(--btint);color:var(--blue)}
+.tag.L{background:#e8f7ef;color:#007a3d}.tag.P{background:#fff3ee;color:#b34315}.tag.S{background:#eee;color:#555}
+.q{font-weight:600;margin:6px 0}
+.ans{display:none;margin-top:8px;padding:10px 12px;background:var(--gtint);border-left:4px solid var(--green);border-radius:4px}
+.ans.show{display:block;animation:fade .4s ease-in}
+.fup{margin-top:8px;font-size:14px;color:#444;background:var(--ctint);border-left:4px solid var(--coral);padding:6px 10px;border-radius:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.timer{font-size:28px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.timer.late{color:#d93025}
+#mock{display:none;border:2px solid var(--coral);border-radius:12px;padding:12px 16px;margin:12px 0;background:#fffdfc}
+code{font-family:Monaco,Consolas,monospace;font-size:13px;background:var(--ctint);padding:1px 5px;border-radius:4px;color:#7a2a0b}
+@media(max-width:600px){h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Extra Interview Questions for the Predicted Micron Role</h1>
+<div class="meta">91 questions &middot; Focus: IP and SoC RTL owner for a memory or storage controller chip</div>
+
+<div class="callout"><b>How to use this:</b> read the question, answer aloud in 60&ndash;90 seconds, then reveal the model answer. Mark each one <b>I know it</b> or <b>Revisit</b>. Use <b>Revisit only</b> tonight, then try <b>Mock mode</b> (random question with a timer). Your marks are saved in this browser.</div>
+<div class="callout o"><b>Answer pattern that works:</b> (1) one-line definition, (2) how it works, (3) the trade-off or what can go wrong, (4) a short example from your own work. Where an answer says <code>[your example]</code>, use something you really did, and do not invent one.</div>
+<div class="callout o"><b>Tags:</b> <span class="tag L">Likely</span> named or strongly implied by the posting &middot; <span class="tag P">Possible</span> common in this kind of interview &middot; <span class="tag S">Stretch</span> deeper or less likely.</div>
+
+<div class="bar">
+ <div class="row"><input type="search" id="q" placeholder="Search questions or answers (for example CDC, JTAG, LPDDR)" aria-label="Search"></div>
+ <div class="row" id="topics"></div>
+ <div class="row" id="levels"></div>
+ <div class="row">
+  <button class="chip o" id="revonly">Revisit only</button>
+  <button class="btn s o" id="mockbtn">Mock mode</button>
+  <button class="btn s" id="expand">Show all answers</button>
+  <button class="btn s g" id="reset">Reset marks</button>
+  <div class="pbar"><div class="pfill" id="pfill"></div></div>
+  <span class="stat" id="stat"></span>
+ </div>
+</div>
+
+<div id="mock">
+ <div class="row"><b>Mock mode</b><span class="stat" id="mockinfo"></span></div>
+ <div class="q" id="mq"></div>
+ <div class="row"><span class="timer" id="timer">0:00</span><span class="stat">Target: about 90 seconds</span>
+  <button class="btn s" id="mstart">Start</button><button class="btn s" id="mstop">Stop</button></div>
+ <div class="ans" id="mans"></div>
+ <div class="acts"><button class="btn s" id="mreveal">Reveal answer</button><button class="btn s g" id="mknow">I know it</button><button class="btn s o" id="mrev">Revisit</button><button class="btn s" id="mnext">Next random</button><button class="btn s" id="mclose">Close</button></div>
+</div>
+
+<div id="list"></div>
+</div>
+<script>
+var QB=[
+/* ---------- SoC integration ---------- */
+["SoC integration","L","Walk me through how you assemble a SoC top level from IPs.","Start from the spec: IP list, memory map, clock and reset plan, interrupts, power domains. Generate top-level connectivity from one source of truth (scripts or IP-XACT) instead of hand edits. Instantiate IPs, connect clocks, resets, interrupts and buses, add bridges and width converters, and wire the register map. Then run lint, CDC and RDC, connectivity checks (formal), synthesis and STA, and power checks, and feed constraints to physical design.","How do you prove the connectivity is correct? Formal connectivity checking against a spec table, plus simulation smoke tests."],
+["SoC integration","L","How do you plan clocks and resets at SoC level?","List every clock source (PLLs, dividers, gates), every clock domain and every crossing. Give each domain a reset with asynchronous assert and synchronous deassert. Define the reset sequence (power good, PLL lock, then reset release in order), and decide which resets are software-visible. Mark crossings so CDC and RDC tools can check them.","What breaks if reset releases in the wrong order? A block can start before its clock or its dependent block is ready."],
+["SoC integration","L","What integration bugs do you see most often, and how do you catch them early?","Mis-wired or unconnected ports, width mismatches, address map overlaps, interrupt polarity or level/edge mismatch, missing CDC, wrong reset order, X at power-up, test-mode clock interference. Catch them with strict lint at top level, formal connectivity checks, CDC and RDC runs on every integration drop, and a quick boot smoke test.","Which one have you hit in practice? [your example]"],
+["SoC integration","L","How do you manage the address map across the SoC?","Keep a single source (spreadsheet or SystemRDL), generate the decoders, headers and documentation from it, and run automatic checks for overlaps, holes and unaligned regions. Define a default slave that returns a decode error for unmapped addresses, so software bugs do not hang the bus.","Where is the address map used? Interconnect decode, firmware headers, DV, documentation."],
+["SoC integration","L","What does 'RTL compose' involve, and how do you keep it maintainable?","Assembling the top-level RTL from sub-blocks, usually with generator scripts. Keep generated and hand-written files separate, make the flow reproducible from one command, review diffs of generated output, and version the spec that drives it.","What if two teams edit the same generated file? Forbid it; change the generator or the spec."],
+["SoC integration","L","How do you support physical design from the RTL side ('physical hardware assistance')?","Review constraints and clock definitions, plan hierarchy and port placement with the PD team, flag long feed-through paths and congestion from wide buses, suggest pipeline stages or register boundaries, support hold and timing ECOs, keep power intent consistent with RTL, and answer timing questions quickly.","Give an example of RTL change that helped PD. [your example]"],
+["SoC integration","P","A late spec change arrives after RTL freeze. What do you do?","Assess the impact (blocks, timing, area, verification). Choose the smallest change, make it in RTL as the golden source, and plan a metal-ECO path if the design is already in layout. Re-run affected checks (lint, CDC, equivalence, simulation of the changed feature), document the change, and communicate it to DV, PD and firmware.","How do you prove the netlist still matches RTL? Formal equivalence checking."],
+["SoC integration","P","How do you handle top-level timing problems from long routes between blocks?","Create block-level timing budgets, then add register stages or small skid buffers on long paths, avoid combinational paths through blocks, and feed back placement information early. Agree interface timing with the owners of both blocks.","What is the cost of adding a stage? Latency, area, and a change to flow control."],
+["SoC integration","P","How do you make an RTL block reusable ('high-quality, reusable RTL')?","Parameterise widths and depths, define clean interfaces with documented behaviour, keep it lint- and CDC-clean, avoid technology-specific cells (wrap them), include a self-checking testbench and coverage, document assumptions and configuration limits, and version it.","What do you avoid? Hard-coded widths, hidden clock or reset assumptions, and undocumented side effects."],
+["SoC integration","P","Hierarchical vs flat synthesis and STA: when do you use which?","Flat gives the most accurate timing but is slow and memory-heavy for a large SoC. Hierarchical synthesis and STA use block budgets and interface timing models, which runs faster and supports parallel work, at the cost of budget mismatch risk at boundaries.","How do you reduce boundary risk? Review budgets often and re-balance them with real data."],
+["SoC integration","S","How do you verify connectivity and what do you do about a mismatch between spec and netlist?","Use formal connectivity verification against a table of expected connections, and fix either the spec or the RTL depending on which is wrong. Keep the table under version control and run it in every integration drop.","Why not rely on simulation alone? Simulation only covers the paths exercised."],
+/* ---------- CPU subsystem ---------- */
+["CPU subsystem","L","What is in a CPU subsystem and what do you integrate?","Usually one or more cores (caches are inside the core), an interrupt controller, timers, debug access, local memory (TCM or SRAM), a bus interface to the rest of the SoC, and clock, reset and power control. As an integrator you connect and configure these, handle CDC and power boundaries, and make sure addresses and attributes match the SoC.","Is it CPU micro-architecture design? No, it is integration around a core."],
+["CPU subsystem","L","How is the embedded core connected to memory and peripherals?","The core's master port goes to the interconnect (AXI), fast local memory may be tightly coupled, and slow peripherals sit behind APB bridges. Check address decode, cacheability attributes, exclusive-access support and burst types, and keep the register space for peripherals non-cacheable.","What attribute mistakes cause bugs? Marking a register region cacheable or bufferable."],
+["CPU subsystem","L","Describe a simple boot flow and what the RTL integrator must provide.","At reset the core fetches from a reset vector, typically a boot ROM, which loads firmware from flash or NAND into SRAM or DRAM, optionally checks it (secure boot), and then releases or configures other blocks. The integrator provides the reset vector and boot configuration pins, ROM and SRAM mapping, and reset sequencing for the other blocks.","What goes wrong? Wrong vector, ROM not mapped, or other blocks released before firmware is ready."],
+["CPU subsystem","L","How are interrupts integrated into a processor subsystem?","Peripheral interrupts go to an interrupt controller that handles priority, masking and routing to cores. Check polarity (level vs edge), synchronise interrupts that cross clock domains, and think about wake-up from low-power states.","How do you avoid a lost edge interrupt? Use latched pending bits or level interrupts."],
+["CPU subsystem","P","When does cache coherency matter in a controller SoC?","When DMA engines or accelerators share memory with CPU caches. Options are non-coherent (software cleans and invalidates caches), or I/O-coherent ports that snoop CPU caches. Coherent ports reduce software effort but cost area, power and verification effort.","Link this to your PAU work: I/O coherency in hardware vs software maintenance."],
+["CPU subsystem","P","How does debug access reach a core?","JTAG goes to a debug access port and then onto a debug bus that reaches the core's debug logic (halt, step, breakpoints, trace). Access control matters in secure modes, and the debug domain must stay powered or be safely crossed when the core is off.","What happens in a power-gated core? Debug must be able to wake it or report the state."],
+["CPU subsystem","P","How would you handle low-power modes for a CPU subsystem?","Use WFI-driven clock gating, optional retention or power gating of the core, a controller that sequences save, isolate and power-off, and a wake path (interrupt or timer) that stays alive. Ensure caches and TCM contents are handled correctly.","Order of power-down? Quiesce, save state, isolate, power off."],
+/* ---------- Storage and memory controllers ---------- */
+["Storage and memory controllers","L","What are the main blocks of an SSD controller?","Typically: host interface (PCIe and NVMe), CPU subsystem running firmware (flash translation layer), NAND channel controllers, ECC engines (LDPC), DMA and data-path buffers, a DRAM controller for mapping tables and caching, encryption and security, power management, and test and debug blocks.","Where does your DDR experience fit? The DRAM controller and its subsystem."],
+["Storage and memory controllers","L","Why do NAND controllers use LDPC ECC?","NAND bit-error rates rise with wear and retention time, and LDPC codes, especially with soft-decision decoding, correct more errors than older codes such as BCH at similar overhead. The cost is decoder area, power and latency.","What is the trade-off? Correction strength against area, power and read latency."],
+["Storage and memory controllers","L","How do you design the data path between a host interface and several NAND channels?","Use queues and buffers between stages, credit-based or ready/valid flow control to avoid overflow, striping across channels for parallelism, and arbitration to avoid head-of-line blocking. Size buffers from throughput multiplied by latency, with margin for bursts.","What happens if one channel is slow? It must not block the others: use per-channel queues."],
+["Storage and memory controllers","L","How do you arbitrate between multiple masters accessing the same DRAM?","Use priority and bandwidth shaping: latency-critical traffic (CPU) gets high priority, bulk traffic (DMA) gets guaranteed bandwidth, and aging prevents starvation. Group reads and writes to limit bus turnaround, and expose configuration registers for tuning.","How do you avoid starvation? Aging counters or minimum-bandwidth guarantees."],
+["Storage and memory controllers","P","What is a CXL memory expander controller?","A device that connects DRAM to a host over CXL (the CXL.mem protocol, typically a Type 3 device). The controller handles the CXL link, translates requests to memory commands, applies ECC and manages the DRAM interface. Coherency for host caches is largely handled by the host side.","Why is it relevant to Micron? Memory-attached controller products."],
+["Storage and memory controllers","P","How do you protect data integrity inside a controller chip?","Use parity or ECC on SRAMs and buses, CRC on data blocks, poison or error flags to mark bad data, error counters and interrupts, and containment so a bad block does not corrupt other traffic. Test the error paths as carefully as the normal paths.","Where do silent errors come from? Unprotected storage or buses and wrong error handling."],
+["Storage and memory controllers","P","How do you size internal SRAM buffers?","Throughput multiplied by round-trip latency gives the minimum in-flight data. Add burst size, concurrency across channels and ECC overhead. Check area and power against the benefit of larger buffers.","What is the risk of too small? Throughput drops or back-pressure ripples upstream."],
+["Storage and memory controllers","P","How is DRAM used in an SSD, and why does it matter to the design?","It usually caches the logical-to-physical mapping table and write data, so DRAM bandwidth and latency affect random-access performance and quality of service. Power-loss handling and ECC on DRAM data also matter.","What would you check in the DRAM subsystem? Bandwidth, latency under load, ECC and refresh behaviour."],
+["Storage and memory controllers","S","How do you design for debuggability in a controller?","Include sticky status and error registers, counters (stalls, retries, errors), trace or capture buffers, a debug bus to key internal points, and firmware-readable state. Plan it early, because silicon debug depends on what you can observe.","What is the cost? Area and routing, and security review for debug access."],
+/* ---------- LPDDR/DDR ---------- */
+["LPDDR/DDR","L","How does LPDDR5 differ from LPDDR4?","LPDDR5 adds a separate write clock (WCK), faster data rates, flexible bank architecture modes, dynamic voltage and frequency scaling support, and optional link ECC. It also changes command and training details.","Which change affects the controller most? WCK handling and training, and frequency switching."],
+["LPDDR/DDR","L","What does DFI define and what are its main handshakes?","DFI is the standard interface between memory controller and PHY. It defines command, write-data and read-data signalling, update handshakes (controller and PHY update), status and frequency-change handshakes, low-power control and training interfaces.","Where have you used it? DFI 5.0 work and subsystem integration."],
+["LPDDR/DDR","L","Describe LPDDR power states and how the controller sequences them.","States include active, self-refresh, deep power-down and options such as partial-array self-refresh. The controller drains traffic, issues the commands in the correct order, handles clock and PHY state, and reverses the sequence on exit with required wait times.","What can go wrong? Entering a state with commands in flight or exiting without waiting for timing."],
+["LPDDR/DDR","L","How do you change DRAM frequency at run time?","Block or drain traffic, put the DRAM in a safe state (often self-refresh), change the clock and let the PLL relock, apply stored or retrained timing settings, and resume. The DFI frequency-change handshake coordinates controller and PHY.","Why not switch instantly? The PLL needs lock time, and timing and training depend on frequency."],
+["LPDDR/DDR","P","How is refresh handled, and how does temperature affect it?","The controller issues refresh at the required interval (tREFI), and may postpone a limited number of refreshes to avoid hurting traffic. Per-bank refresh in LPDDR reduces blocking. Higher temperature needs a higher refresh rate, so the controller follows the temperature indicator.","What is the penalty? Lost bandwidth and added latency during refresh."],
+["LPDDR/DDR","P","Which training steps are needed for LPDDR?","Command/address training, write leveling or clock alignment, read and write data-eye training, and ZQ calibration. Periodic retraining may be needed to follow voltage and temperature drift.","Who runs it? The PHY or controller firmware at boot and periodically."],
+["LPDDR/DDR","P","Inline ECC vs link ECC for LPDDR: what is the difference?","Inline ECC stores check bits in the same DRAM, which costs capacity and extra accesses (and read-modify-write for partial writes). Link ECC protects the transfer on the interface only. They address different failure points.","What is the performance risk of inline ECC? Extra traffic and partial-write handling."],
+["LPDDR/DDR","S","Pick an address mapping for a controller serving mostly sequential traffic.","Interleave low address bits across banks and bank groups so that consecutive bursts hit different banks and avoid row conflicts, while keeping enough locality for row hits. The best map depends on measured traffic.","Why does striping help? It adds parallelism across channels and banks."],
+/* ---------- CDC and reset ---------- */
+["CDC and reset","L","A request/acknowledge handshake is used for a CDC data transfer, and the data sometimes arrives corrupted. What could be wrong?","Typical causes: data changes before the destination has captured it (the request is dropped or reused too early), the data bus is also run through separate synchronisers, or the acknowledge is not synchronised back. Fix by holding data stable until the synchronised acknowledge returns and by qualifying the data with the synchronised request.","How would you find it in simulation? A CDC-aware model or assertions on data stability."],
+["CDC and reset","L","Gray code pointers: what breaks if the pointer jumps by more than one?","Gray code guarantees one bit changes only when the value increments by 1. If it jumps by several steps, multiple bits can change and a sample mid-change may be wrong. Pointers must increment one step at a time.","What about a FIFO that can write two words per cycle? Redesign the encoding or use a different crossing method."],
+["CDC and reset","L","How do you sign off CDC on a large SoC with hundreds of crossings?","Group crossings by type, confirm the synchroniser scheme for each, set up correct clock, reset and quasi-static constraints, use hierarchical CDC with block abstractions, review every unresolved item, and keep waivers with reasons and reviewers.","What is a bad waiver? One without a reason or an owner."],
+["CDC and reset","L","What are quasi-static signals and why do they need care?","Configuration signals that change only when the receiving domain is idle or in reset. They may skip synchronisers, but only if software or hardware guarantees stability, which must be documented and constrained.","What if software changes it at run time? Then the crossing needs a real scheme."],
+["CDC and reset","L","What is a reset domain crossing problem?","A reset asserting or releasing asynchronously with respect to another domain's clock can corrupt data in flight or cause metastability. Example: domain A is reset while domain B is receiving data from it. Handle with per-domain reset synchronisers, controlled reset ordering and handshakes that tolerate resets.","What is a safe reset policy? Reset both sides of a crossing together or isolate the crossing during reset."],
+["CDC and reset","P","How do you decide between a two-flop and a three-flop synchroniser?","Based on clock frequency, technology resolution time and the required MTBF. Higher frequencies or stricter reliability targets need extra stages. The cost is one more cycle of latency.","What sets the MTBF? Resolution time, clock and data rates, and technology constants."],
+["CDC and reset","P","How do you check CDC in simulation?","Structural tools find crossings, formal tools check protocols, and simulation uses CDC-aware models that insert random one-cycle variations or glitches on synchronised paths so designs that rely on fixed latency fail visibly. [Describe your own CDC random-stage model and one bug it found.]","Why can't normal simulation find metastability? Zero-delay RTL has no resolution uncertainty."],
+["CDC and reset","S","How do you cross a multi-bit enable and data without a FIFO?","Hold data stable, send a synchronised enable or request, capture the data in the destination when the synchronised enable is seen, and return an acknowledge before changing data again. The data bits themselves are not synchronised.","What is the limit? Throughput, because each transfer takes several cycles."],
+/* ---------- Synthesis and STA ---------- */
+["Synthesis and STA","L","How do you constrain a divided or gated clock?","Define a generated clock from its source with the correct divide ratio or edge relationship, so STA propagates it properly. For gating cells, enable clock-gating checks so the enable is stable when the clock is high (for AND-type gates).","What if the clock is defined wrongly? Paths are mis-timed or not timed at all."],
+["Synthesis and STA","L","Why do hold violations show up at fast corners and setup violations at slow corners?","At slow corners (low voltage, high temperature or slow process), delays are larger, so data arrives late, which threatens setup. At fast corners delays are small, so data races through, which threatens hold. Sign-off uses many corners together.","Why use multiple modes? Functional, scan shift and capture modes have different constraints."],
+["Synthesis and STA","L","What is the difference between synthesis constraints and sign-off STA constraints?","The same base SDC is used, but synthesis typically uses ideal clocks and estimated wires, while sign-off uses propagated clocks, extracted parasitics and variation derates. The margin you set at synthesis covers the gap.","Why do paths pass in synthesis and fail in sign-off? Clock skew, real wires and variation."],
+["Synthesis and STA","L","A reset net has high fanout and causes timing trouble. What do you do?","Build a buffer tree or split the reset per region, pipeline reset distribution while keeping deassertion synchronous, and constrain recovery and removal checks. Make sure the pipelined reset still meets the required behaviour at power-up.","Can you use a false path on it? Only when you are sure the behaviour is safe."],
+["Synthesis and STA","L","Which lint rules do you consider most important?","Latch inference, multiple drivers, width mismatches, unconnected or undriven signals, combinational loops, unreachable FSM states, X assignments, and clock and reset misuse (for example resets in data paths, unsynchronised clock gating enables).","How do you handle a noisy rule set? Agree a baseline, waive with reasons, review waivers."],
+["Synthesis and STA","P","A path from an SRAM output fails timing. What are your options?","Macro timing is fixed, so look at what follows it: add a registered output stage, simplify the logic after the macro, split the memory into banks, or change the access protocol to allow an extra cycle. Use a multicycle path only when the design truly guarantees it.","What does an extra stage cost? Latency, and a change in control logic."],
+["Synthesis and STA","P","What does formal equivalence checking verify, and what are its limits?","It proves that two representations (RTL to netlist, or netlist to netlist after an ECO) implement the same logic. It does not check that the design is correct against the spec, or timing, and it depends on correct mapping of states and constraints.","When do you use it? After synthesis, after ECOs and for clock-gating changes."],
+["Synthesis and STA","P","How do you approach a functional ECO late in the schedule?","Make the change in RTL as the golden source, derive a minimal gate-level change using spare cells where possible, check equivalence, rerun timing and power checks on the affected area, and verify the fix with a targeted test.","Why not edit the netlist only? RTL and netlist would diverge."],
+["Synthesis and STA","S","Which levers improve synthesis QoR, in what order?","Correct constraints first, then RTL structure, then tool settings (compile strategy, retiming, ungrouping, dont-use lists), then cell choice such as Vt mixing. Check for hierarchy-boundary effects.","What do you never do? Hide problems with false paths."],
+/* ---------- Low power ---------- */
+["Low power","L","How do you verify clock gating?","Check enable timing and glitch-freeness, confirm the gated clock is covered in STA, use power-aware simulation, and compare power with and without gating. Verify that no functional state is lost when the clock is stopped.","What is a common bug? Gating while data is still in flight."],
+["Low power","L","Which registers do you retain in a power-gated domain?","Only what is needed to resume quickly: configuration registers, key FSM state and small context. Retaining everything costs area and complexity, but retaining too little makes wake-up slow or incorrect. Decide with firmware and architecture.","What is the trade-off? Retention area vs wake-up time."],
+["Low power","L","How do you choose isolation clamp values?","Clamp to a safe inactive state for control signals (for example requests low) so the always-on domain sees no spurious activity. Data can clamp to a fixed value if it is qualified by a control signal. Never clamp a reset or enable to a value that triggers behaviour.","How is isolation controlled? A signal from the power controller, asserted before power-off."],
+["Low power","P","What are the CDC concerns with DVFS?","Frequency changes alter the relationship between clocks and can invalidate assumptions in synchronisers and constraints. Level shifters are needed between voltage domains, and sequencing must keep voltage and frequency in a safe combination.","What do you verify? All frequency points and the transitions between them."],
+/* ---------- Bus and interconnect ---------- */
+["Bus and interconnect","L","How can AXI deadlock, and how do you prevent it?","A classic case: a slave waits for write data before accepting the address, while the master waits for address acceptance before sending data. Avoid it by making sure channel acceptance does not depend circularly on other channels, and by following the protocol's allowed dependencies.","Where is the allowed dependency? Response after address and data; data may depend on nothing from the same slave."],
+["Bus and interconnect","L","How does an AXI to APB bridge work?","It accepts AXI transactions, splits bursts into single APB transfers, converts narrow transfers, runs the APB setup and access phases, waits for PREADY, and maps PSLVERR to an AXI error response. Ordering follows the single-outstanding nature of APB.","What limits throughput? One APB transfer takes at least two cycles."],
+["Bus and interconnect","L","How does a width converter (for example 128-bit to 64-bit) work?","A downsizer splits each wide beat into several narrow beats and adjusts the address and strobes. An upsizer packs narrow beats into a wide one, which may need buffering and handling of narrow or unaligned transfers. Ordering and bursts must be preserved.","What is tricky? Narrow bursts and write strobes."],
+["Bus and interconnect","L","How many outstanding transactions does a master need?","About bandwidth multiplied by round-trip latency, divided by burst size. Too few limits throughput; too many costs buffering and tracking area.","How do you get the latency? From the interconnect and DRAM controller under load."],
+["Bus and interconnect","P","Why use register slices in an interconnect?","To meet timing on long paths by cutting combinational paths on forward or backward channels. They add latency, and a full-throughput slice needs two storage slots on the ready path.","What is a skid buffer? A two-slot stage that registers ready without losing throughput."],
+["Bus and interconnect","P","What is the AXI low-power interface and when is it used?","Handshake signals (CSYSREQ, CSYSACK, CACTIVE) that let a power or clock controller ask a block to quiesce before clocks are stopped or power removed, and let the block say when it is active.","Why is it needed? To avoid cutting power while transactions are in flight."],
+["Bus and interconnect","S","What are AXI exclusive accesses used for?","They implement atomic read-modify-write sequences (semaphores) without locking the bus: a monitor tracks an exclusive read and the exclusive write succeeds only if no other write touched that address.","Who needs the monitor? The slave or an interconnect-side exclusive monitor."],
+/* ---------- DFT and test ---------- */
+["DFT and test","L","What changes in RTL to support scan DFT?","Use scan-friendly flops, add test-mode control for clocks and resets, avoid latches and uncontrollable logic, make clock gating bypassable in test, and expose test pins. DFT tools insert scan chains, but RTL must not block them.","What breaks scan? Gated clocks without test enable, asynchronous resets controlled by logic, internally generated clocks."],
+["DFT and test","L","Describe the JTAG TAP and the instructions you expect.","The TAP is a 16-state FSM driven by TCK and TMS, with TDI and TDO for data and an instruction register selecting a data register. Common instructions: BYPASS, IDCODE, SAMPLE/PRELOAD, EXTEST, and custom instructions for internal test and debug access.","What does the SoC test controller add? Test-mode control and access to wrappers, scan and MBIST."],
+["DFT and test","L","What is MBIST and how is it integrated?","A built-in self-test engine that runs memory test algorithms (such as March patterns) on SRAMs, often with repair using redundancy. Integration involves memory wrappers, BIST controller connections, clock domains, and test-mode multiplexing.","Why not use scan on memories? Memories are arrays, not flops, and need dedicated algorithms."],
+["DFT and test","P","What clocking issues arise between functional and test modes?","Test clocks must be muxed in glitch-free, shift and capture modes need their own timing, and test must not violate functional timing. STA is run for each mode, and at-speed test often uses an on-chip clock controller.","What about resets in test? They must be controllable from test pins."],
+["DFT and test","P","What is IEEE 1500 used for?","A standard wrapper for embedded cores that allows test access and isolation of the core during test, so it can be tested independently of the rest of the chip.","Where does it connect? To the SoC test access network."],
+["DFT and test","S","Stuck-at vs transition fault models: what is the difference?","Stuck-at models a node fixed at 0 or 1; transition faults model slow-to-rise or slow-to-fall behaviour and need at-speed tests. Both are used, with coverage targets tracked.","What blocks coverage? X sources and untestable logic."],
+/* ---------- Post-silicon ---------- */
+["Post-silicon","L","What are the typical bring-up steps for a new chip?","Power-up sequencing, clock and PLL lock, reset release, JTAG access to registers, boot ROM execution, basic memory tests, DRAM training, then first firmware. Verify each step before moving on, and keep a log of observations.","What do you check first if nothing responds? Power, clocks and reset, then JTAG access."],
+["Post-silicon","L","The chip fails only at certain voltage or temperature. How do you debug it?","Reproduce reliably, run a shmoo across voltage and frequency, narrow the failing block using debug registers and trace, compare with simulation, and look for timing, CDC or analog-interface assumptions. Characterise the failure boundary before proposing a fix.","What does the boundary tell you? Timing-related issues move with frequency and voltage."],
+["Post-silicon","L","What debug visibility should you design into RTL?","Sticky status and error registers, event counters, trace or capture buffers, a debug bus to key points, and firmware-readable state. Plan these early because silicon debug depends on what is observable.","What is the cost? Area, routing and security considerations."],
+["Post-silicon","P","Simulation passes but silicon fails. What are the usual suspects?","X-pessimism or optimism, uninitialised state, CDC and reset issues not modelled, timing paths, testbench assumptions, inaccurate models of analog or memory behaviour, and software sequences not covered in simulation.","How do you narrow it down? Capture state at failure and replay it in simulation."],
+["Post-silicon","P","What makes a good bug report for firmware or DV teams?","Clear steps to reproduce, expected and observed behaviour, configuration, register dumps, waveform or trace pointers, and a first guess at the cause. It saves time on both sides.","Who else benefits? Whoever fixes it months later."],
+/* ---------- Micro-architecture ---------- */
+["Micro-architecture","L","How do you decide between one deep pipeline and many parallel state machines?","Pipelines suit uniform, high-throughput flows with little per-operation state. Many parallel state machines suit operations that take variable time and must overlap (many outstanding operations), at the cost of tracking, arbitration and area. Choose from the required outstanding count, latency and ordering rules. [Relate to the 512-FSM design you own.]","What do you give up with many FSMs? Area, and more complex conflict handling."],
+["Micro-architecture","L","How do you detect address conflicts between in-flight operations?","A CAM or hash table of in-flight addresses lets a new request check for a match and wait or merge. A CAM is fast but costly in area and timing; banked or hashed tables are cheaper with more complexity. [Explain how your CAM-based ownership tracking works.]","What is the timing risk? Wide parallel compare on the critical path."],
+["Micro-architecture","L","How do you avoid deadlock and livelock in a command queue?","Reserve resources for responses and forward progress, keep separate queues or credits per traffic class, avoid circular dependencies, and use retry with back-off or ordering rules when conflicts occur.","Which is harder to find? Livelock, because activity continues."],
+["Micro-architecture","P","Credit-based flow control vs ready/valid: when do you use each?","Ready/valid is simple and reacts in the same cycle but creates timing paths. Credits decouple the two sides, suit long links and pipelined paths, and need buffer depth equal to the round-trip. Credit loss or double-return bugs need careful verification.","What sets buffer depth? Round-trip latency."],
+["Micro-architecture","P","Which performance counters would you include in a block?","Utilisation, stall causes, queue occupancy, latency histograms, error and retry counts. They help debug in silicon and tune firmware, at the cost of area and registers. [Mention the PMU work from your experience.]","Why latency histograms? Averages hide tail behaviour."],
+["Micro-architecture","P","How do you verify an ordering or coherency block?","Randomised traffic with a reference model, assertions on ordering and ownership invariants, coverage on states, transitions and corner cases, and performance verification against targets. Add directed tests for known hazards. [Relate to your PVP and coverage closure work.]","What does coverage tell you? What was exercised, not whether it is correct."],
+["Micro-architecture","S","Latency vs frequency in pipeline design: how do you decide?","Extra stages raise frequency but add latency and flow-control complexity. Decide from the required clock, the latency budget of the whole path, and the cost of replicating state. Measure on the real critical path.","What if latency is the priority? Reduce logic or restructure instead of adding stages."],
+/* ---------- AI workflows ---------- */
+["AI workflows","L","Where in the RTL lifecycle would you use AI, and with what controls?","Use cases: summarising logs and spec sections, drafting scripts and testbench scaffolding, analysing failures, documentation, and suggesting debug steps. Controls: approved tools only, no confidential data in unapproved tools, every suggestion verified with simulation, lint, formal or review before use. [Give your real example.]","What would you not use it for? Unreviewed RTL going into a release."],
+["AI workflows","L","AI suggests RTL that looks plausible but is wrong. How do you catch it?","Treat it like code from a junior engineer: review it, run lint and CDC, simulate with targeted tests, use formal where possible, and check against the spec. Never trust it without evidence.","What makes it dangerous? Confident but subtly incorrect code."],
+["AI workflows","L","What information must never go into an AI tool?","Design IP, customer data, and anything outside the company's approved AI policy. Use only approved tools and follow the governance rules, which exist to protect the company and its customers.","How would you raise a concern about a tool? Ask the AI governance owner or your manager."],
+["AI workflows","P","How would you measure the benefit of AI in design work?","Pick a baseline before introducing it: time to root cause, review turnaround, defects found earlier, repetitive tasks automated. Compare after, and also track errors it introduced. Report honestly, including cases where it did not help.","Why does a baseline matter? Without it gains are anecdotes."],
+/* ---------- Leadership ---------- */
+["Leadership","L","How do you mentor junior engineers technically?","Give them ownership of a well-scoped block, review their design before coding, pair on debug, explain the reasoning behind decisions, and let them present. Give feedback early and specifically. [Use your Cadence training and mentoring example.]","How do you know it worked? They own the next block with less help."],
+["Leadership","L","You disagree with the architect about an interface. What do you do?","Understand their constraints, bring data (timing, area, verification cost), propose alternatives with trade-offs, and escalate to the group together if needed. Once decided, commit and document the reasoning.","What if you were right? Record the risk and a trigger for revisiting it."],
+["Leadership","L","How do you balance schedule pressure and quality near tape-out?","Separate must-fix from nice-to-have, agree risk with the team, protect sign-off checks (lint, CDC, equivalence), and avoid late risky changes. Communicate status clearly and early.","What do you never cut? Checks that catch silicon-killing bugs."],
+["Leadership","L","How do you work with teams across time zones?","Write clear specs and handoff notes, use shared trackers, schedule overlapping hours for key discussions, record decisions, and keep meetings short and focused. Be responsive but protect deep-work time.","What is the biggest risk? Assumptions that are never written down."],
+["Leadership","P","What would you do in your first 90 days?","Learn the architecture, flows and tools, meet the neighbouring teams (verification, DFT, physical design, firmware), take a small, well-defined task to learn the process, then take ownership of a block or subsystem. Ask many questions early.","What would you not do? Propose big changes before understanding why things are done this way."],
+["Leadership","P","Tell me about a technical mistake you made and what you changed afterwards.","Pick a real, modest example, say what happened and what it cost, what you learned, and the check or habit you added. Avoid blaming others. [your example]","What makes it a good answer? Honesty and a concrete process change."]
+];
+</script>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var mem={};
+function get(k){try{var v=localStorage.getItem(k);return v===null?mem[k]:v}catch(e){return mem[k]}}
+function set(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
+var marks={};
+try{marks=JSON.parse(get('mq_marks')||'{}')||{}}catch(e){marks={}}
+function save(){set('mq_marks',JSON.stringify(marks))}
+
+var LV={L:'Likely',P:'Possible',S:'Stretch'};
+var topics=['All'],tCount={};
+QB.forEach(function(q){if(topics.indexOf(q[0])<0)topics.push(q[0]);tCount[q[0]]=(tCount[q[0]]||0)+1});
+tCount.All=QB.length;
+var fT='All',fL='All',fQ='',revOnly=false,showAll=false;
+
+function id(i){return 'q'+i}
+function chips(host,items,get_,set_,label){
+  host.innerHTML='';
+  items.forEach(function(t){
+    var b=document.createElement('button');b.className='chip'+(get_()===t?' on':'');
+    b.textContent=label(t);
+    b.addEventListener('click',function(){set_(t);draw()});
+    host.appendChild(b);
+  });
+}
+function draw(){
+  chips($('#topics'),topics,function(){return fT},function(t){fT=t},function(t){return t+' ('+(tCount[t]||0)+')'});
+  chips($('#levels'),['All','L','P','S'],function(){return fL},function(t){fL=t},function(t){return t==='All'?'All levels':LV[t]});
+  $('#revonly').classList.toggle('on',revOnly);
+  var host=$('#list');host.innerHTML='';var n=0;
+  QB.forEach(function(q,i){
+    if(fT!=='All'&&q[0]!==fT)return;
+    if(fL!=='All'&&q[1]!==fL)return;
+    if(revOnly&&marks[id(i)]!=='r')return;
+    if(fQ){var h=(q[0]+' '+q[2]+' '+q[3]+' '+q[4]).toLowerCase();if(h.indexOf(fQ)<0)return}
+    n++;
+    var m=marks[id(i)];
+    var d=document.createElement('div');d.className='card'+(m==='k'?' know':m==='r'?' rev':'');
+    d.innerHTML='<span class="tag">'+esc(q[0])+'</span><span class="tag '+q[1]+'">'+LV[q[1]]+'</span>'+
+      '<div class="q">'+(i+1)+'. '+esc(q[2])+'</div>'+
+      '<div class="ans'+(showAll?' show':'')+'">'+esc(q[3])+'<div class="fup"><b>Likely follow-up:</b> '+esc(q[4])+'</div></div>'+
+      '<div class="acts"><button class="btn s rv">'+(showAll?'Hide answer':'Reveal answer')+'</button>'+
+      '<button class="btn s g kn">I know it</button><button class="btn s o rr">Revisit</button></div>';
+    d.querySelector('.rv').addEventListener('click',function(e){
+      var a=d.querySelector('.ans'),s=a.classList.toggle('show');e.target.textContent=s?'Hide answer':'Reveal answer';
+    });
+    d.querySelector('.kn').addEventListener('click',function(){marks[id(i)]=marks[id(i)]==='k'?undefined:'k';save();stat();d.className='card'+(marks[id(i)]==='k'?' know':marks[id(i)]==='r'?' rev':'')});
+    d.querySelector('.rr').addEventListener('click',function(){marks[id(i)]=marks[id(i)]==='r'?undefined:'r';save();stat();d.className='card'+(marks[id(i)]==='k'?' know':marks[id(i)]==='r'?' rev':'')});
+    host.appendChild(d);
+  });
+  if(!n)host.innerHTML='<p class="meta">No questions match. Clear the search or filters.</p>';
+  stat();
+}
+function stat(){
+  var k=0,r=0;Object.keys(marks).forEach(function(x){if(marks[x]==='k')k++;if(marks[x]==='r')r++});
+  $('#stat').textContent=k+' known, '+r+' to revisit, '+(QB.length-k-r)+' unmarked (of '+QB.length+')';
+  $('#pfill').style.width=Math.round(100*(k+r)/QB.length)+'%';
+}
+$('#q').addEventListener('input',function(e){fQ=e.target.value.trim().toLowerCase();draw()});
+$('#revonly').addEventListener('click',function(){revOnly=!revOnly;draw()});
+$('#expand').addEventListener('click',function(){showAll=!showAll;$('#expand').textContent=showAll?'Hide all answers':'Show all answers';draw()});
+$('#reset').addEventListener('click',function(){if(confirm('Clear all your Known / Revisit marks?')){marks={};save();draw()}});
+
+/* Mock mode */
+var mi=-1,tm=null,sec=0;
+function pickRandom(){
+  var pool=[];
+  QB.forEach(function(q,i){
+    if(fT!=='All'&&q[0]!==fT)return;
+    if(fL!=='All'&&q[1]!==fL)return;
+    if(revOnly&&marks[id(i)]!=='r')return;
+    if(marks[id(i)]!=='k')pool.push(i);
+  });
+  if(!pool.length){$('#mq').textContent='Nothing left in this selection (all marked as known, or no match). Change the filters or reset marks.';mi=-1;return}
+  mi=pool[Math.floor(Math.random()*pool.length)];
+  var q=QB[mi];
+  $('#mq').textContent=q[2];
+  $('#mans').innerHTML=esc(q[3])+'<div class="fup"><b>Likely follow-up:</b> '+esc(q[4])+'</div>';
+  $('#mans').classList.remove('show');$('#mreveal').textContent='Reveal answer';
+  $('#mockinfo').textContent=q[0]+' / '+LV[q[1]];
+  stopT();sec=0;showT();
+}
+function showT(){var t=$('#timer');t.textContent=Math.floor(sec/60)+':'+('0'+(sec%60)).slice(-2);t.classList.toggle('late',sec>90)}
+function stopT(){if(tm){clearInterval(tm);tm=null}}
+function startT(){stopT();tm=setInterval(function(){sec++;showT()},1000)}
+$('#mockbtn').addEventListener('click',function(){var m=$('#mock');m.style.display='block';pickRandom();m.scrollIntoView({behavior:'smooth',block:'center'})});
+$('#mstart').addEventListener('click',startT);
+$('#mstop').addEventListener('click',stopT);
+$('#mreveal').addEventListener('click',function(){var a=$('#mans'),s=a.classList.toggle('show');$('#mreveal').textContent=s?'Hide answer':'Reveal answer';stopT()});
+$('#mknow').addEventListener('click',function(){if(mi>=0){marks[id(mi)]='k';save();stat();pickRandom()}});
+$('#mrev').addEventListener('click',function(){if(mi>=0){marks[id(mi)]='r';save();stat();pickRandom()}});
+$('#mnext').addEventListener('click',pickRandom);
+$('#mclose').addEventListener('click',function(){stopT();$('#mock').style.display='none';draw()});
+draw();
+})();
+</script>
+</body>
+</html>
